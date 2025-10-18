@@ -1,0 +1,721 @@
+/* Analytics Page Specific Styles */
+
+.trend-chart {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    height: 200px;
+    padding: 20px 0;
+}
+
+.trend-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.trend-bar-container {
+    height: 120px;
+    width: 30px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    display: flex;
+    align-items: end;
+}
+
+.trend-bar-fill {
+    width: 100%;
+    background: linear-gradient(to top, #3b82f6, #60a5fa);
+    border-radius: 4px;
+    min-height: 4px;
+    transition: height 0.3s ease;
+}
+
+.trend-bar-fill.monthly {
+    background: linear-gradient(to top, #10b981, #34d399);
+}
+
+.trend-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.trend-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.peak-hours {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.peak-hour-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px 60px;
+    align-items: center;
+    gap: 12px;
+}
+
+.peak-time {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.peak-bar {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.peak-fill {
+    height: 100%;
+    background: linear-gradient(to right, #f59e0b, #fbbf24);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.peak-activity {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    text-align: center;
+}
+
+.peak-label {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.revenue-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.revenue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.revenue-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 2px solid #e5e7eb;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.revenue-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.revenue-amount {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.revenue-amount.total {
+    color: #059669;
+    font-size: 18px;
+}
+
+.revenue-percentage {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: 8px;
+}
+
+/* Enhanced Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.stat-description {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.stat-trend {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 12px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.stat-trend.positive {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.stat-trend.negative {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* Chart Toggle Buttons */
+.chart-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.chart-toggle button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.chart-toggle button.active {
+    background: #3b82f6;
+    color: white;
+}
+
+.chart-toggle button:not(.active) {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.chart-toggle button:hover:not(.active) {
+    background: #e5e7eb;
+}
+
+/* Donut Chart */
+.donut-chart-container {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    justify-content: center;
+}
+
+.donut-chart {
+    position: relative;
+}
+
+.donut-center-text {
+    font-size: 24px;
+    font-weight: 700;
+    fill: #1f2937;
+}
+
+.donut-center-label {
+    font-size: 12px;
+    fill: #6b7280;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.legend-color.deposits {
+    background: #3b82f6;
+}
+
+.legend-color.transfers {
+    background: #10b981;
+}
+
+/* Performance Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.metric-circle {
+    display: flex;
+    justify-content: center;
+}
+
+.circle-progress {
+    position: relative;
+    display: inline-block;
+}
+
+.circle-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.circle-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.circle-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.metric-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bar-label {
+    min-width: 80px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.bar-container {
+    flex: 1;
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.bar-fill.deposits {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.bar-fill.transfers {
+    background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.bar-value {
+    min-width: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+    text-align: right;
+}
+
+/* Revenue Visual */
+.revenue-visual {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.revenue-chart {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.revenue-stack {
+    width: 60px;
+    height: 200px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+}
+
+.stack-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    position: relative;
+}
+
+.stack-item.transaction-fees {
+    background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+
+.stack-item.premium-fees {
+    background: linear-gradient(180deg, #10b981, #059669);
+}
+
+.stack-item.api-fees {
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+
+.stack-item.other-fees {
+    background: linear-gradient(180deg, #ef4444, #dc2626);
+}
+
+.stack-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+.stack-value {
+    font-size: 8px;
+    margin-top: 4px;
+}
+
+.revenue-details {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.revenue-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.revenue-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.revenue-dot.transaction {
+    background: #3b82f6;
+}
+
+.revenue-dot.premium {
+    background: #10b981;
+}
+
+.revenue-dot.api {
+    background: #f59e0b;
+}
+
+.revenue-dot.other {
+    background: #ef4444;
+}
+
+.revenue-info {
+    flex: 1;
+}
+
+.revenue-name {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.revenue-amount {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.revenue-percent {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Activity Heatmap */
+.heatmap-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.heatmap-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.heatmap-day {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.day-label {
+    width: 40px;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: right;
+    padding-right: 8px;
+}
+
+.heatmap-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.heatmap-cell.activity-1 {
+    background: #f3f4f6;
+}
+
+.heatmap-cell.activity-2 {
+    background: #bfdbfe;
+}
+
+.heatmap-cell.activity-3 {
+    background: #60a5fa;
+}
+
+.heatmap-cell.activity-4 {
+    background: #3b82f6;
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.legend-scale {
+    display: flex;
+    gap: 2px;
+}
+
+.scale-item {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Real-time Metrics */
+.realtime-metrics {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.metric-gauge {
+    text-align: center;
+}
+
+.gauge-container {
+    position: relative;
+}
+
+.gauge-value {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.gauge-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.pulse-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pulse-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.pulse-dot.active {
+    background: #10b981;
+    animation: pulse-green 2s infinite;
+}
+
+.pulse-dot.warning {
+    background: #f59e0b;
+    animation: pulse-yellow 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pulse-yellow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    
+    .donut-chart-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .revenue-visual {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .realtime-metrics {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .heatmap-day {
+        justify-content: center;
+    }
+    
+    .day-label {
+        width: 30px;
+    }
+    
+    .heatmap-cell {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .donut-chart svg {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .revenue-stack {
+        width: 40px;
+        height: 150px;
+    }
+}
